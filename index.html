@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #fff0f5, #ffd6e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #d63384;
+}
+
+.card {
+  width: 90%;
+  max-width: 400px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 25px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px #ff9fc855;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.buttons {
+  height: 100px;
+  position: relative;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#yes {
+  background: #ff4d94;
+  color: white;
+  box-shadow: 0 5px 15px #ff4d9455;
+}
+
+#no {
+  background: #eeeeee;
+  color: #555;
+  position: absolute;
+  left: 55%;
+  top: 0;
+}
+
+#result {
+  display: none;
+}
+
+#result img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+#result h2 {
+  font-size: 28px;
+}
+
+.float-heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 25px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="question">
+    <div class="heart">💗</div>
+
+    <h1>ဘေဘီလေး ကိုကို့ကို ချစ်လား?</h1>
+
+    <p id="tagline">
+      သေချာလို့လား ဘေဘီနော် 🥺
+    </p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes 💖</button>
+      <button id="no" onclick="sayNo()">No 🙈</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="heart">💞</div>
+
+    <h2>ကိုကိုလည်း အရမ်းချစ်တယ် ဘေဘီလေး 💗</h2>
+
+    <p>
+      ကိုကို့ဘဝမှာ ဘေဘီလေးရှိနေပေးလို့
+      အရမ်းပျော်တယ်နော်
+      <br>
+      ချစ်တယ်နော် 🥺💕
+    </p>
+
+    <img src="baby.jpg" alt="My Baby">
+
+    <p>ကိုကို့ရဲ့ အချစ်ဆုံးလေး 💋</p>
+
+    <video id="song" src="love.mp4"
+       loop playsinline
+       style="display:none;">
+    </video>
+    
+  </div>
+
+</div>
+
+<script>
+let noCount = 0;
+let noSize = 1;
+
+const messages = [
+  "သေချာလို့လား ဘေဘီနော် 🥺",
+  "တကယ်ကြီး No လား 😭",
+  "ဘေဘီ ကိုကို့ကို မချစ်ဘူးလား 💔",
+  "Yes လေး နှိပ်ပေးပါနော် 🥹",
+  "ကိုကို စိတ်မကောင်းဖြစ်တော့မယ်နော် 😢",
+  "နောက်ဆုံးတစ်ခါ စဉ်းစားပေးပါဦး 💗",
+  "ဘေဘီလေး ကိုကို့ကို ချစ်တယ်မလား 🥺",
+  "No ကို မနှိပ်ပါနဲ့တော့နော် 🙈",
+  "Yes ကို နှိပ်ပေးပါ ဘေဘီလေး 💖",
+  "ကိုကို့ကို ချစ်တယ်လို့ ပြောပေးပါနော် 💕"
+];
+
+function sayNo() {
+  noCount++;
+
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const tagline = document.getElementById("tagline");
+
+  tagline.textContent =
+    messages[(noCount - 1) % messages.length];
+
+  noSize = Math.max(0.25, noSize - 0.08);
+
+  noBtn.style.transform = `scale(${noSize})`;
+
+  const area = document.querySelector(".buttons");
+
+  const maxX = area.clientWidth - noBtn.offsetWidth;
+  const maxY = area.clientHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * Math.max(0, maxX) + "px";
+  noBtn.style.top = Math.random() * Math.max(0, maxY) + "px";
+
+  let yesSize = 1 + noCount * 0.08;
+  yesBtn.style.transform = `scale(${Math.min(yesSize, 1.8)})`;
+}
+
+function sayYes() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  const song = document.getElementById("song");
+
+  song.play().catch(() => {
+    document.getElementById("musicBtn").textContent =
+      "🎵 သီချင်းဖွင့်ရန် နှိပ်ပါ";
+  });
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 120);
+  }
+}
+
+function toggleMusic() {
+  const song = document.getElementById("song");
+
+  if (song.paused) {
+    song.play();
+  } else {
+    song.pause();
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "float-heart";
+
+  const hearts = ["💗", "💖", "💕", "💘", "💞"];
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
